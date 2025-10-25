@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrendNow - 트렌드 뉴스 플랫폼</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-icon">📈</div>
+                <div class="logo-text">TrendNow</div>
+            </div>
+
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="뉴스, 트렌드 검색...">
+            </div>
+
+            <button class="login-btn" id="loginBtn" onclick="openLoginModal()">
+                <span>👤</span>
+                로그인
+            </button>
+
+            <div class="user-profile" id="userProfile">
+                <div class="settings-icon" onclick="alert('설정 기능 준비중')">⚙️</div>
+                <div class="user-avatar">U</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div>
+            <div class="category-filters" id="categoryFilters"></div>
+
+            <div class="top-trends">
+                <h2 class="section-title">🔥 오늘의 TOP 3 트렌드</h2>
+                <div class="articles-grid-top">
+                    <div class="article-card-large" id="topArticle"></div>
+                    <div class="articles-grid-small" id="sideArticles"></div>
+                </div>
+            </div>
+
+            <div>
+                <h2 class="section-title">최신 기사</h2>
+                <div class="articles-grid-bottom" id="bottomArticles"></div>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <div class="sidebar-card promo-card" id="promoCard">
+                <h3 class="promo-title">맞춤 트렌드 받기</h3>
+                <p class="promo-text">로그인하고 관심 분야 뉴스를 추천받으세요</p>
+                <button class="promo-btn" onclick="openLoginModal()">시작하기</button>
+            </div>
+
+            <div class="sidebar-card">
+                <div class="card-header">
+                    <h3 class="card-title">관심 분야</h3>
+                    <button class="edit-btn" onclick="openInterestModal()">편집</button>
+                </div>
+                <div class="interest-list" id="interestList">
+                    <div class="empty-state">관심 분야를 선택해주세요</div>
+                </div>
+            </div>
+
+            <div class="sidebar-card">
+                <h3 class="card-title">오늘의 통계</h3>
+                <div class="stats-list">
+                    <div class="stat-item">
+                        <span class="stat-label">전체 기사</span>
+                        <span class="stat-value blue" id="totalArticles">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">트렌딩</span>
+                        <span class="stat-value red" id="trendingCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">총 조회수</span>
+                        <span class="stat-value purple" id="totalViews">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">로그인</h2>
+                <button class="close-btn" onclick="closeLoginModal()">×</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">이메일</label>
+                <input type="email" class="form-input" id="emailInput" placeholder="email@example.com">
+            </div>
+            <div class="form-group">
+                <label class="form-label">비밀번호</label>
+                <input type="password" class="form-input" id="passwordInput" placeholder="••••••••">
+            </div>
+            <button class="submit-btn" onclick="handleLogin()">로그인</button>
+            <div class="modal-footer">
+                계정이 없으신가요?
+                <button class="link-btn" onclick="alert('회원가입 기능 준비중')">회원가입</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="interestModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">관심 분야 선택</h2>
+                <button class="close-btn" onclick="closeInterestModal()">×</button>
+            </div>
+            <div class="interest-select-list" id="interestSelectList"></div>
+            <button class="submit-btn" onclick="saveInterests()" style="margin-top: 1.5rem;">완료</button>
+        </div>
+    </div>
+
+    <script src="script.js">
+
+    </script>
+</body>
+</html>
